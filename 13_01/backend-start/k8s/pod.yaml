@@ -1,0 +1,14 @@
+# yaml에서 Tab을 쓰면 안된다고함 space 2칸으로 하라함
+
+apiVersion: v1
+kind: Pod                       # 만들것의 종류 : Pod
+metadata:
+  name: review-pod              # Pod 이름
+  labels:
+    app: review                 # 이름표. Service가 이걸로 Pod를 찾음
+spec:
+  containers:
+    - name: app
+      image: review-app:1.0     # 사용할 이미지
+      ports:
+      - containerPort: 8080   # 앱이 컨테이너 안에서 쓰는 포트
