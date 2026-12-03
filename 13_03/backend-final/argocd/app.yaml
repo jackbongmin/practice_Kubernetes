@@ -1,0 +1,19 @@
+# 13_03 6단계: Argo CD에게 "이 Git 저장소의 k8s 폴더대로 클러스터를 맞춰 달라"고 맡기는 문서
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: review
+  namespace: argocd            # Application은 Argo CD가 사는 곳에 둔다
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/<내 GitHub 아이디>/review-k8s.git   # 4단계에서 만든 공개 저장소
+    targetRevision: main       # 어느 브랜치를 볼지
+    path: k8s                  # 저장소 안의 어느 폴더를 볼지
+  destination:
+    server: https://kubernetes.default.svc   # Argo CD가 설치된 바로 이 클러스터
+    namespace: default
+  syncPolicy:
+    automated:                 # Git이 바뀌면 알아서 맞춘다
+      prune: true              # Git에서 지운 것은 클러스터에서도 지운다
+      selfHeal: true           # 누가 kubectl로 손대면 Git 상태로 되돌린다

@@ -1,0 +1,17 @@
+# 13_03 2단계: 클러스터의 정문. k3s에 기본으로 들어 있는 Traefik이 이 규칙대로 나눠 보낸다
+# (12장에서 서버 앞에 Traefik을 둔 것과 같은 일. k3d가 내 PC 8080 → Traefik 80으로 이어 준다)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: review
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /              # 모든 주소를
+            pathType: Prefix
+            backend:
+              service:
+                name: review     # review Service의
+                port:
+                  number: 8080   # 8080으로 보낸다

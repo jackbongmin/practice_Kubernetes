@@ -1,0 +1,13 @@
+# 13_01 4단계: app=review 이름표가 붙은 Pod들 앞에 대표 주소 하나를 둔다
+# 13_03 2단계: 밖에서 들어오는 문은 Ingress(Traefik)가 맡으므로 클러스터 안 주소(ClusterIP)로 바꾼다
+apiVersion: v1
+kind: Service
+metadata:
+  name: review
+spec:
+  type: ClusterIP      # 클러스터 안에서만 보이는 주소. 밖 → Ingress → 이 Service
+  selector:
+    app: review
+  ports:
+    - port: 8080         # Service가 받는 포트
+      targetPort: 8080   # Pod(컨테이너)로 넘겨 주는 포트
