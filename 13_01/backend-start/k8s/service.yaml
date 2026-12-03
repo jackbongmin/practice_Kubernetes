@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: review
+spec:
+  type: LoadBalancer    # Docker Desktop에서는 내 PC의 Localhost:8080으로 접근 가능
+  selector:
+    app: review         # 이 이름표가 붙은 pod들에게 요청을 나눠 보낸다
+  ports:
+    - port: 8080        # Service가 외부에서 접근하는 포트
+      targetPort: 8080  # pod로 넘겨줄 포트
