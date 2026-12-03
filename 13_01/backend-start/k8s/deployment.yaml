@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: review
+spec:
+  replicas: 2     # Pod를 2개 유지해라
+  selector:
+    matchLabels:
+      app: review # 이 이름표가 붙는 pod를 센다.
+  template:       # 모자라면 이 틀로 새 Pod를 만든다.
+    metadata:
+      labels:
+        app: review # 위 selector와 동일한 이름표를 붙여야 한다.
+    spec:
+      containers:
+        - name: app
+          image: review-app:1.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_SERVER # 응답에 pod이름을 넣어 누가 답했는지 보이게한다.
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
