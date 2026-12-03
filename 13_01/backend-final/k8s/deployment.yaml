@@ -1,0 +1,25 @@
+# 13_01 3단계: "review Pod를 2개 띄워 둬라" — 죽으면 Kubernetes가 다시 만든다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: review
+spec:
+  replicas: 2                # 원하는 개수
+  selector:
+    matchLabels:
+      app: review            # 이 이름표가 붙은 Pod를 세어 2개로 맞춘다
+  template:                  # 모자라면 이 틀로 Pod를 새로 만든다 (pod.yaml의 metadata·spec과 같은 모양)
+    metadata:
+      labels:
+        app: review
+    spec:
+      containers:
+        - name: app
+          image: review-app:local
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_SERVER       # /actuator/info에 Pod 이름이 보인다 — 누가 답했는지 확인용(11_02와 같은 값)
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
