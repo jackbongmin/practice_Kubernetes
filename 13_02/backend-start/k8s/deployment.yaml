@@ -28,3 +28,14 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.name
+          readinessProbe:          # Pod가 준비됐는지 확인하는 방법
+            httpGet:
+              path: /actuator/health/readiness # 이 주소로 물어본다
+              port: 8080
+            periodSeconds: 5       # 5초마다 확인
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness # 이 주소로 물어본다
+              port: 8080
+            initialDelaySeconds: 30  # 30초 후부터 확인
+            periodSeconds: 10        # 10초마다 확인
