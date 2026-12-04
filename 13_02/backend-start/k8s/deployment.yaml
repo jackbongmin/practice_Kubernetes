@@ -18,6 +18,11 @@ spec:
           image: review-app:1.0
           ports:
             - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: review-config   # configmap.yaml에서 만든 이름
+            - secretRef:
+                name: review-db       # Secret의 값을 전부 환경 변수로
           env:
             - name: APP_SERVER       # /actuator/info에 Pod 이름이 보인다 — 누가 답했는지 확인용(11_02와 같은 값)
               valueFrom:
