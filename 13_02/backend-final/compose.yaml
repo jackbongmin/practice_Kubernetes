@@ -16,7 +16,7 @@ services:
 
   app:
     # 12_02: 서버는 Actions가 만든 이미지를 받는다. IMAGE는 서버의 .env에 (없으면 11장처럼 여기서 빌드한 이미지)
-    image: ${IMAGE:-review-app:local}
+    image: ${IMAGE:-review-app:1.0}
     build: .
     env_file: app.env
     labels:
