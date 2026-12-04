@@ -39,3 +39,7 @@ spec:
               port: 8080
             initialDelaySeconds: 30  # 30초 후부터 확인
             periodSeconds: 10        # 10초마다 확인
+          lifecycle:
+            preStop:                      # 끄기 직전에
+              exec:
+                command: ["sleep", "10"]  # Pod를 내리기 전에 5초 기다린다 — 처리중인 요청을 끝내고 내리기 위해
