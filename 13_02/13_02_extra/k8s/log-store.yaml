@@ -1,0 +1,53 @@
+# 13_02 엑스트라 2단계: 로그를 한곳에 모으는 중앙 저장소 (PVC를 붙인 Pod는 이것 하나)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: log-store
+  namespace: extra
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate                       # PVC(ReadWriteOnce)를 붙이는 Pod가 동시에 둘이 되지 않게
+  selector:
+    matchLabels:
+      app: log-store
+  template:
+    metadata:
+      labels:
+        app: log-store
+    spec:
+      containers:
+        - name: store
+          image: busybox:1.37
+          command: ["sh", "-c"]
+          args:
+            - |
+              # 수집기가 보내는 첫 줄 "노드 파일이름" + 로그 내용을 /logs/<노드>/<파일이름>에 저장한다
+              cat > /recv.sh <<'EOF'
+              read node name
+              case "$node$name" in *..*|*/*|"") exit 0;; esac
+              mkdir -p "/logs/$node"
+              cat > "/logs/$node/$name.tmp" && [ -s "/logs/$node/$name.tmp" ] && mv "/logs/$node/$name.tmp" "/logs/$node/$name"
+              EOF
+              echo "log-store listening :5140"
+              nc -lk -p 5140 -e sh /recv.sh
+          ports:
+            - containerPort: 5140
+          volumeMounts:
+            - name: store
+              mountPath: /logs                 # PVC → 모든 노드의 로그가 여기에 쌓인다
+      volumes:
+        - name: store
+          persistentVolumeClaim:
+            claimName: log-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: log-store
+  namespace: extra
+spec:
+  selector:
+    app: log-store
+  ports:
+    - port: 5140

@@ -1,4 +1,4 @@
-# 13_02 엑스트라 1단계: "로그 담을 1Gi가 필요하다"는 신청서(PVC). 실제 공간(PV)은 StorageClass가 만들어 준다
+# 13_02 엑스트라 1단계: "로그 담을 1Gi가 필요하다"는 신청서(PVC). pv.yaml로 미리 만든 PV와 짝지어진다
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -6,8 +6,9 @@ metadata:
   namespace: extra
 spec:
   accessModes:
-    - ReadWriteOnce          # 한 노드에서만 붙여 쓴다 (노드가 여러 개면 문제 — 튜토리얼 6단계)
+    - ReadWriteOnce          # 붙이는 Pod는 중앙 저장소(log-store) 하나
   resources:
     requests:
       storage: 1Gi
-  # storageClassName을 비우면 기본값을 쓴다 (Docker Desktop: standard, k3s: local-path)
+  storageClassName: manual   # PV와 같은 이름 → 자동 생성 대신 미리 만든 PV를 찾는다
+  volumeName: log-data-pv    # 이 PV를 콕 집어 쓴다
