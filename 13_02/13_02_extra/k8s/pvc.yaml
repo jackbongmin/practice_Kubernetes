@@ -1,0 +1,13 @@
+# 13_02 엑스트라 1단계: "로그 담을 1Gi가 필요하다"는 신청서(PVC). 실제 공간(PV)은 StorageClass가 만들어 준다
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: log-data
+  namespace: extra
+spec:
+  accessModes:
+    - ReadWriteOnce          # 한 노드에서만 붙여 쓴다 (노드가 여러 개면 문제 — 튜토리얼 6단계)
+  resources:
+    requests:
+      storage: 1Gi
+  # storageClassName을 비우면 기본값을 쓴다 (Docker Desktop: standard, k3s: local-path)
